@@ -1,0 +1,28 @@
+# Secrets — passed via env_file / build args, never baked into the image
+.env
+.env.*
+
+# VCS
+.git
+.gitignore
+
+# Dependencies & build output — installed/built inside the image
+node_modules
+dist
+.manus-logs
+
+# Not needed at runtime
+template.json
+todo.md
+1-language.md
+references/
+blogs/
+Dockerfile
+.dockerignore
+components.json
+vitest.config.ts
+README.md
+.gitkeep
+.prettierrc
+.prettierignore
+**/*.test.ts
