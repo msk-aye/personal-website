@@ -8,7 +8,7 @@ const education = [
     period: "2025",
     location: "Brisbane, Australia",
     description:
-      "Postgraduate study focused on advanced cybersecurity, risk management, and security operations. Specialised in network security, incident response, and security architecture.",
+      "Postgraduate study in advanced cybersecurity, risk management and security operations, with a focus on network security, incident response and security architecture.",
     highlights: [
       "GPA 6.1/7",
       "Specialisation: Cyber Security",
@@ -20,7 +20,7 @@ const education = [
     period: "2021 – 2024",
     location: "Brisbane, Australia",
     description:
-      "Undergraduate degree covering algorithms, data structures, operating systems, databases, and software engineering. Completed projects spanning web development, AI, and systems programming.",
+      "Undergraduate degree covering algorithms, data structures, operating systems, databases and software engineering, with projects spanning web development, AI and systems programming.",
     highlights: [
       "GPA 6.1/7",
       "Final Year Project: NimbusFlow",
@@ -59,7 +59,7 @@ export default function Education() {
         <SectionHeader
           label="Academic Background"
           title="Education"
-          subtitle="The foundations that underpin my approach to engineering and problem-solving."
+          subtitle="The academic background."
         />
 
         {/* Education entries */}

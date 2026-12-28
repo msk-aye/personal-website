@@ -4,9 +4,9 @@ import { ExternalLink, Github } from "lucide-react";
 
 const projects = [
   {
-    title: "NimbusFlow — Smart Seating Planner",
+    title: "NimbusFlow: Smart Seating Planner",
     description:
-      "A full-stack React/Express/PostgreSQL application that dynamically allocates workspaces based on team, availability, and user preferences. Includes admin dashboard, real-time availability, and booking management.",
+      "A full-stack React/Express/PostgreSQL app that allocates workspaces dynamically based on team, availability and preferences. Includes an admin dashboard, real-time availability and booking management.",
     tags: ["React", "Express", "PostgreSQL", "TypeScript", "Docker"],
     github: "https://github.com/msk-aye",
     live: "https://nimbusflow.msk.fyi",
@@ -15,7 +15,7 @@ const projects = [
   {
     title: "Proxmox Home Lab",
     description:
-      "A self-hosted homelab running 6 VMs and 3 LXCs on Proxmox VE. Includes a WireGuard VPN, AdGuard DNS, Nginx reverse proxy with 9 server blocks, and a complete observability stack with Prometheus, Grafana, Loki, and Falco.",
+      "A self-hosted homelab running 6 VMs and 3 LXCs on Proxmox VE, with a WireGuard VPN, AdGuard DNS, an Nginx reverse proxy (9 server blocks) and an observability stack: Prometheus, Grafana, Loki and Falco.",
     tags: ["Proxmox", "Docker", "Linux", "Nginx", "WireGuard", "Prometheus", "Grafana"],
     github: null,
     live: null,
@@ -24,7 +24,7 @@ const projects = [
   {
     title: "CVE Intelligence Tool",
     description:
-      "A Python automation tool that monitors CVE feeds and correlates vulnerabilities with internal asset inventories. Reduces manual triage time by 50% and prioritises remediation based on exposure and severity.",
+      "A Python tool that monitors CVE feeds and correlates vulnerabilities with internal asset inventories. It cuts manual triage time by 50% and prioritises remediation by exposure and severity.",
     tags: ["Python", "Automation", "CVE", "REST APIs", "Security"],
     github: "https://github.com/msk-aye",
     live: null,
@@ -33,7 +33,7 @@ const projects = [
   {
     title: "ML Intrusion Detection System",
     description:
-      "A machine learning model trained on network traffic data to detect anomalies and intrusions. Uses feature engineering on packet metadata and evaluates against standard IDS datasets for accuracy and false-positive rates.",
+      "A machine learning model trained on network traffic to spot anomalies and intrusions, with feature engineering on packet metadata, evaluated against standard IDS datasets for accuracy and false-positive rates.",
     tags: ["Python", "Machine Learning", "scikit-learn", "Network Security"],
     github: "https://github.com/msk-aye",
     live: null,
@@ -42,7 +42,7 @@ const projects = [
   {
     title: "AI Maze Solver",
     description:
-      "An AI-powered maze solver that compares pathfinding algorithms (BFS, DFS, A*) across randomly generated mazes. Visualises the search process and benchmarks performance across maze sizes and complexities.",
+      "An AI-powered maze solver that compares pathfinding algorithms (BFS, DFS, A*) across randomly generated mazes, visualising the search process and benchmarking performance across maze sizes and complexities.",
     tags: ["Python", "Algorithms", "AI", "Pathfinding"],
     github: "https://github.com/msk-aye",
     live: null,
@@ -52,7 +52,7 @@ const projects = [
     title: "Movie Finder",
     note: "My first web project — rough edges and all.",
     description:
-      "A web application that searches and recommends movies using the TMDB API. Features genre filtering, user ratings, and a clean responsive interface. Deployed in Docker with Nginx reverse proxy.",
+      "A web app that searches and recommends movies using the TMDB API, with genre filtering, user ratings and a clean responsive interface. Deployed in Docker behind an Nginx reverse proxy.",
     tags: ["React", "API Integration", "Docker", "Nginx"],
     github: "https://github.com/msk-aye",
     live: "https://movies.msk.fyi",
@@ -70,7 +70,7 @@ export default function Projects() {
         <SectionHeader
           label="Portfolio"
           title="Selected Projects"
-          subtitle="A curated selection of work I'm proud of — from production systems to side experiments."
+          subtitle="Things I've built that I'm proud of."
         />
 
         {/* Featured projects */}

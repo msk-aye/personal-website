@@ -51,9 +51,8 @@ export default function Contact() {
                 Let's start a conversation
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Whether you're looking for a collaborator on an exciting
-                project, want to discuss a potential role, or simply want to
-                connect — my inbox is always open.
+                Whether you're after a collaborator, want to discuss a potential
+                role, or just want to connect, my inbox is always open.
               </p>
             </div>
 

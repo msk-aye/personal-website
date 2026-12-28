@@ -1,10 +1,12 @@
 import SectionHeader from "@/components/SectionHeader";
 import {
   BookOpen,
+  Dumbbell,
   Globe,
   Headphones,
   Music,
   Terminal,
+  Tent,
   Trophy,
 } from "lucide-react";
 
@@ -51,6 +53,20 @@ const interests = [
       "Visited Malaysia, Indonesia, Singapore, Philippines, Pakistan, UAE, Saudi Arabia, and Türkiye. Dream destinations: Japan, the Central Asian stans, China, and New Zealand.",
     color: "oklch(0.65 0.15 200)",
   },
+  {
+    icon: Dumbbell,
+    title: "Fitness",
+    description:
+      "Gym and running to keep my body and mind fit.",
+    color: "oklch(0.72 0.19 40)",
+  },
+  {
+    icon: Tent,
+    title: "Camping & Hiking",
+    description:
+      "Camping and hiking to get outside and clear my head.",
+    color: "oklch(0.65 0.15 165)",
+  },
 ];
 
 export default function Interests() {
@@ -60,7 +76,7 @@ export default function Interests() {
         <SectionHeader
           label="Beyond the Screen"
           title="Interests & Passions"
-          subtitle="The pursuits and curiosities that keep me inspired outside of work."
+          subtitle="What I do when I'm not at work."
         />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

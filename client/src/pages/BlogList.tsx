@@ -28,7 +28,7 @@ export default function BlogList() {
           <SectionHeader
             label="Writing"
             title="Blog"
-            subtitle="Thoughts on engineering, design, and the things that interest me."
+            subtitle="Notes on engineering, and whatever else is on my mind."
             className="mb-0"
           />
           {isOwner && (

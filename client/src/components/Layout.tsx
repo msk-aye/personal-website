@@ -142,7 +142,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-border py-10">
         <div className="container flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground tracking-widest uppercase">
-            &copy; {new Date().getFullYear()} MSK &mdash; Brisbane, Australia
+            &copy; {new Date().getFullYear()} MSK · Brisbane, Australia
           </p>
           <ul className="flex flex-wrap items-center gap-6">
             {NAV_LINKS.map(({ label, href }) => (

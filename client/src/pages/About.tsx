@@ -36,17 +36,13 @@ export default function About() {
               >
                 MSK
               </h1>
-              <div className="text-xs text-muted-foreground tracking-widest uppercase mb-6">
-                Also at: <a href="https://nimbusflow.msk.fyi" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">nimbusflow.msk.fyi</a> · <a href="https://movies.msk.fyi" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">movies.msk.fyi</a>
-                <span className="block text-[10px] text-muted-foreground/60 mt-1 italic">movies.msk.fyi is my first project — rough edges and all</span>
-              </div>
               <p
                 className="text-xl text-muted-foreground leading-relaxed max-w-lg mb-8 animate-fade-in-up"
                 style={{ animationDelay: "160ms" }}
               >
                 Graduate DevSecOps / Security Engineer at a major defence contractor. I build
-                secure systems, automate with precision, and design infrastructure
-                that scales.
+                secure systems, automate the tedious parts, and design infrastructure that
+                holds up.
               </p>
 
               {/* Social links */}
@@ -177,22 +173,21 @@ export default function About() {
             </div>
             <div className="space-y-5">
               <p className="text-muted-foreground leading-relaxed">
-                I am a DevSecOps / Security Engineer based in Brisbane, Australia, currently
-                at a major defence contractor integrating SAST and SCA into GitLab
-                CI/CD pipelines, signing artifacts with Cosign, and ensuring ISM
-                compliance across the software supply chain.
+                I'm a DevSecOps / Security Engineer based in Brisbane, Australia, and at a
+                major defence contractor I'm wiring SAST and SCA into GitLab CI/CD pipelines,
+                signing artifacts with Cosign, and keeping ISM compliance in check across
+                the software supply chain.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                My background spans automation engineering, cybersecurity, and
-                infrastructure. I have built CVE intelligence tools that cut
-                triage time in half, configured cloud environments across AWS
-                and Azure, and maintained a Proxmox home lab with a full
-                observability stack including Prometheus, Grafana, and Falco.
+                My background spans automation, security and infrastructure. I built a
+                CVE intelligence tool that cut triage time in half, set up cloud
+                environments on AWS and Azure, and kept a Proxmox home lab running
+                with Prometheus, Grafana and Falco.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                When I am not automating pipelines or tuning security tools,
-                I am exploring new languages, tinkering with AI and machine learning,
-                or looking for the next interesting problem to solve.
+                When I'm not automating pipelines or tuning security tools, I'm exploring
+                new languages, messing around with AI and machine learning, or hunting
+                for the next interesting problem.
               </p>
             </div>
           </div>
