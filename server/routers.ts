@@ -3,14 +3,9 @@ import { TRPCError } from "@trpc/server";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { listPosts, getPostBySlug as getFilePostBySlug } from "./blogs";
 import {
-  listPublishedPosts,
-  listAllPosts,
-  getPostBySlug,
-  createPost,
-  updatePost,
-  deletePost,
   getCommentsByPostId,
   createComment,
   createContactMessage,
@@ -22,71 +17,16 @@ import { ENV } from "./_core/env";
 const blogRouter = router({
   list: publicProcedure.query(async ({ ctx }) => {
     const isOwner = ctx.user?.openId === ENV.ownerOpenId;
-    return isOwner ? listAllPosts() : listPublishedPosts();
+    return listPosts(isOwner);
   }),
 
   getBySlug: publicProcedure
     .input(z.object({ slug: z.string() }))
     .query(async ({ input, ctx }) => {
-      const post = await getPostBySlug(input.slug);
-      if (!post) throw new TRPCError({ code: "NOT_FOUND", message: "Post not found" });
       const isOwner = ctx.user?.openId === ENV.ownerOpenId;
-      if (!post.published && !isOwner) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "Post not found" });
-      }
+      const post = await getFilePostBySlug(input.slug, isOwner);
+      if (!post) throw new TRPCError({ code: "NOT_FOUND", message: "Post not found" });
       return post;
-    }),
-
-  create: protectedProcedure
-    .input(
-      z.object({
-        slug: z.string().min(1).max(255),
-        title: z.string().min(1).max(512),
-        excerpt: z.string().min(1),
-        content: z.string().min(1),
-        published: z.boolean().default(false),
-      })
-    )
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.openId !== ENV.ownerOpenId) {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
-      return createPost({
-        ...input,
-        publishedAt: input.published ? new Date() : undefined,
-      });
-    }),
-
-  update: protectedProcedure
-    .input(
-      z.object({
-        id: z.number(),
-        slug: z.string().min(1).max(255).optional(),
-        title: z.string().min(1).max(512).optional(),
-        excerpt: z.string().min(1).optional(),
-        content: z.string().min(1).optional(),
-        published: z.boolean().optional(),
-      })
-    )
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.openId !== ENV.ownerOpenId) {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
-      const { id, ...data } = input;
-      const updateData: Record<string, unknown> = { ...data };
-      if (data.published) updateData.publishedAt = new Date();
-      await updatePost(id, updateData as Parameters<typeof updatePost>[1]);
-      return { success: true };
-    }),
-
-  delete: protectedProcedure
-    .input(z.object({ id: z.number() }))
-    .mutation(async ({ input, ctx }) => {
-      if (ctx.user.openId !== ENV.ownerOpenId) {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
-      await deletePost(input.id);
-      return { success: true };
     }),
 });
 

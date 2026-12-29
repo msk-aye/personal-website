@@ -10,7 +10,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { ArrowLeft, MessageCircle, User } from "lucide-react";
-import { useAuth } from "@/_core/hooks/useAuth";
 import { Badge } from "@/components/ui/badge";
 
 function formatDate(date: Date | null | undefined) {
@@ -104,9 +103,6 @@ function CommentForm({ postId, onSuccess }: { postId: number; onSuccess: () => v
 export default function BlogPost() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
-  const { user } = useAuth();
-  const isOwner = (user as { isOwner?: boolean } | null)?.isOwner === true;
-  const utils = trpc.useUtils();
 
   const { data: post, isLoading: postLoading, error } = trpc.blog.getBySlug.useQuery(
     { slug: slug ?? "" },
@@ -118,15 +114,6 @@ export default function BlogPost() {
       { postId: post?.id ?? 0 },
       { enabled: !!post?.id }
     );
-
-  const deleteMutation = trpc.blog.delete.useMutation({
-    onSuccess: () => {
-      toast.success("Post deleted.");
-      utils.blog.list.invalidate();
-      window.location.href = "/blog";
-    },
-    onError: (err: { message?: string }) => toast.error(err.message || "Failed to delete."),
-  });
 
   if (postLoading) {
     return (
@@ -183,26 +170,6 @@ export default function BlogPost() {
               <time className="text-sm text-muted-foreground/60 tracking-widest uppercase">
                 {formatDate(post.publishedAt || post.createdAt)}
               </time>
-              {isOwner && (
-                <div className="flex items-center gap-3">
-                  <Link href={`/blog/${post.slug}/edit`}>
-                    <Button variant="outline" size="sm" className="bg-transparent text-xs">
-                      Edit
-                    </Button>
-                  </Link>
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    className="text-xs"
-                    onClick={() => {
-                      if (confirm("Delete this post?")) deleteMutation.mutate({ id: post.id });
-                    }}
-                    disabled={deleteMutation.isPending}
-                  >
-                    Delete
-                  </Button>
-                </div>
-              )}
             </div>
             <div className="mt-6 h-px bg-border" />
           </header>

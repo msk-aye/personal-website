@@ -3,12 +3,12 @@ import { Badge } from "@/components/ui/badge";
 
 const experiences = [
   {
-    company: "A Major Defence Contractor",
+    company: "Defence Industry",
     role: "Graduate DevSecOps / Security Engineer",
     period: "Feb 2026 – Present",
     location: "Brisbane, Australia",
     description:
-      "I wire static and dependency scanning into GitLab CI/CD pipelines, manage Cosign artifact signing for supply chain integrity, and keep ISM compliance in check. I also integrate Splunk for security observability and deploy and support air-gapped LLM infrastructure.",
+      "Build shared security pipelines for CVE, SAST and SCA across GitLab CI/CD. Manage Cosign artifact signing for supply chain integrity and maintain ISM compliance. Integrate Splunk for security observability, and deploy and support air-gapped LLM infrastructure.",
     tags: ["DevSecOps", "GitLab CI/CD", "SAST", "SCA", "Cosign", "Splunk", "Python"],
   },
   {
@@ -17,7 +17,7 @@ const experiences = [
     period: "Jun 2025 – Present",
     location: "Brisbane, Australia",
     description:
-      "I tutored undergraduates in information security fundamentals: network security, cryptography and secure coding. I led practical lab sessions and helped students with assignments and exam prep.",
+      "Tutor undergraduate students in information security fundamentals, covering network security, cryptography and secure coding practices. Lead practical lab sessions and provide individual guidance on assignments and examination preparation.",
     tags: ["Teaching", "Information Security", "Cryptography", "Mentoring"],
   },
   {
@@ -26,7 +26,7 @@ const experiences = [
     period: "Feb 2025 – Nov 2025",
     location: "Brisbane, Australia",
     description:
-      "I built a CVE intelligence tool that automated vulnerability triage and cut manual analysis time by 50%. I also automated deployment and configuration workflows to make releases more reliable.",
+      "Develop a CVE intelligence tool that automates vulnerability triage and reduces manual analysis time by 50%. Automate deployment and configuration workflows to improve release reliability and infrastructure consistency.",
     tags: ["Python", "Automation", "CVE", "DevOps", "REST APIs"],
   },
   {
@@ -35,7 +35,7 @@ const experiences = [
     period: "Feb 2025 – Sep 2025",
     location: "Brisbane, Australia",
     description:
-      "I helped get the company ISO 27001 certified by implementing security controls and documentation. I managed Azure and Microsoft 365 environments, configured network security and supported incident response.",
+      "Contribute to ISO 27001 certification by implementing security controls and documentation. Manage Azure and Microsoft 365 environments, configure network security and support incident response activities.",
     tags: ["Azure", "M365", "ISO 27001", "Security", "Cloud"],
   },
 ];
@@ -47,7 +47,7 @@ export default function Experience() {
         <SectionHeader
           label="Career"
           title="Work Experience"
-          subtitle="The roles that shaped how I work."
+          subtitle="My professional experience."
         />
 
         {/* Timeline */}

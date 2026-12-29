@@ -57,14 +57,14 @@ const interests = [
     icon: Dumbbell,
     title: "Fitness",
     description:
-      "Gym and running to keep my body and mind fit.",
+      "Enjoy training in the gym and going for runs to keep my body and mind healthy. Potentially trying to run a half marathon.",
     color: "oklch(0.72 0.19 40)",
   },
   {
     icon: Tent,
     title: "Camping & Hiking",
     description:
-      "Camping and hiking to get outside and clear my head.",
+      "Love touching grass and changing up the scenery from the desk monitor setup.",
     color: "oklch(0.65 0.15 165)",
   },
 ];

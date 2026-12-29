@@ -15,7 +15,6 @@ import Education from "./pages/Education";
 import Contact from "./pages/Contact";
 import BlogList from "./pages/BlogList";
 import BlogPost from "./pages/BlogPost";
-import BlogEditor from "./pages/BlogEditor";
 
 function Router() {
   return (
@@ -28,8 +27,6 @@ function Router() {
         <Route path="/education" component={Education} />
         <Route path="/contact" component={Contact} />
         <Route path="/blog" component={BlogList} />
-        <Route path="/blog/new" component={BlogEditor} />
-        <Route path="/blog/:slug/edit" component={BlogEditor} />
         <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />

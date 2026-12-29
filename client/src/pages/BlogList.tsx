@@ -2,9 +2,7 @@ import { Link } from "wouter";
 import SectionHeader from "@/components/SectionHeader";
 import { trpc } from "@/lib/trpc";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowRight, PenLine } from "lucide-react";
-import { useAuth } from "@/_core/hooks/useAuth";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 function formatDate(date: Date | null | undefined) {
@@ -18,8 +16,6 @@ function formatDate(date: Date | null | undefined) {
 
 export default function BlogList() {
   const { data: posts, isLoading } = trpc.blog.list.useQuery();
-  const { user } = useAuth();
-  const isOwner = (user as { isOwner?: boolean } | null)?.isOwner === true;
 
   return (
     <div className="page-section pt-32">
@@ -28,17 +24,9 @@ export default function BlogList() {
           <SectionHeader
             label="Writing"
             title="Blog"
-            subtitle="Notes on engineering, and whatever else is on my mind."
+            subtitle="Thoughts I've thunk and think might be worth sharing."
             className="mb-0"
           />
-          {isOwner && (
-            <Link href="/blog/new">
-              <Button variant="outline" size="sm" className="gap-2 bg-transparent shrink-0 mb-1">
-                <PenLine size={14} />
-                New Post
-              </Button>
-            </Link>
-          )}
         </div>
 
         {isLoading ? (

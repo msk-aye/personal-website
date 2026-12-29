@@ -40,7 +40,7 @@ export default function About() {
                 className="text-xl text-muted-foreground leading-relaxed max-w-lg mb-8 animate-fade-in-up"
                 style={{ animationDelay: "160ms" }}
               >
-                Graduate DevSecOps / Security Engineer at a major defence contractor. I build
+                Graduate DevSecOps / Security Engineer in the defence industry. I build
                 secure systems, automate the tedious parts, and design infrastructure that
                 holds up.
               </p>
@@ -173,8 +173,7 @@ export default function About() {
             </div>
             <div className="space-y-5">
               <p className="text-muted-foreground leading-relaxed">
-                I'm a DevSecOps / Security Engineer based in Brisbane, Australia, and at a
-                major defence contractor I'm wiring SAST and SCA into GitLab CI/CD pipelines,
+                I'm a DevSecOps / Security Engineer based in Brisbane, Australia. In the defence industry, I'm wiring SAST and SCA into GitLab CI/CD pipelines,
                 signing artifacts with Cosign, and keeping ISM compliance in check across
                 the software supply chain.
               </p>
