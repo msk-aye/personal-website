@@ -3,6 +3,8 @@ import SectionHeader from "@/components/SectionHeader";
 import { trpc } from "@/lib/trpc";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Badge } from "@/components/ui/badge";
 
 function formatDate(date: Date | null | undefined) {
@@ -80,7 +82,9 @@ export default function BlogList() {
                         className="font-serif text-2xl text-foreground mb-3 group-hover:text-accent transition-colors duration-200 cursor-pointer"
                         style={{ fontFamily: "var(--font-serif)" }}
                       >
-                        {post.title}
+                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: "span" }}>
+                          {post.title}
+                        </ReactMarkdown>
                       </h2>
                     </Link>
                     <p className="text-muted-foreground text-sm leading-relaxed mb-5 max-w-2xl">

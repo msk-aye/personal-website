@@ -164,7 +164,9 @@ export default function BlogPost() {
               className="font-serif text-foreground mb-4 leading-tight"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              {post.title}
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: "span" }}>
+                {post.title}
+              </ReactMarkdown>
             </h1>
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <time className="text-sm text-muted-foreground/60 tracking-widest uppercase">
