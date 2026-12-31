@@ -128,6 +128,7 @@ async function loadAll(ownerView: boolean): Promise<BlogPostFile[]> {
   }
   const posts: BlogPostFile[] = [];
   for (const name of entries) {
+    if (name.startsWith("_")) continue; // _template and other non-post files
     if (!/\.(md|markdown)$/i.test(name)) continue;
     const slug = slugify(name);
     try {
